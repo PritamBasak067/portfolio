@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: lightgrey;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 80%;
+    height: 80%;
+    background-color: white;
+    border-top: 7px solid orange;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 20px 20px 7px grey;
+    overflow: hidden;
+}
+
+.container nav {
+    width: 100%;
+    height: 15%;
+    border-bottom: 1px solid orange;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .nav-left {
+    width: 30%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    padding: 10px;
+}
+
+.nav-left img {
+    margin-left: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+    scale: 1;
+    transition: 0.2s;
+}
+
+.nav-left img:hover, img:focus {
+    scale: 1.1;
+}
+
+nav .nav-right {
+    width: 70%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    width: 80px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 5px;
+    position: relative;
+}
+
+.nav-right a::before {
+    content: "";
+    width: 0%;
+    height: 3px;
+    background-color: orange;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s ease;
+    border-radius: 50px;
+}
+
+.nav-right a:hover::before, a:focus::before {
+    width: 100%;
+}
+
+.nav-right a:hover, .nav-right a:focus {
+    background-color: lightgrey;
+    color: orange;
+}
+
+.container .main {
+    width: 100%;
+    height: 85%;
+    display: flex;
+    flex-direction: column;
+}
+
+.main .top, .bottom {
+    width: 100%;
+    height: 50%;
+    display: flex;
+}
+
+.main .top {
+    border-bottom: 1px solid lightgrey;
+}
+
+.top .top-left, .top-right, .bottom .bottom-left, .bottom-right {
+    width: 50%;
+    height: 100%;
+    padding: 5px;
+}
+
+.top .left-box-text1, .bottom .bottom-left-box1 {
+    border-right: 1px solid lightgrey;
+}
+
+.top-left .left-box-text1, .right-box-text1, .bottom-left .bottom-left-box1, .bottom-right-box1 {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.left-box-text1 h2, .right-box-text1 h2, .bottom-left-box1 h2, .bottom-right-box1 h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    transform: translateX(-100%);
+    opacity: 0;
+    animation: h2 2s ease forwards;
+}
+
+@keyframes h2 {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    } 100% {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+.left-box-text1 .text, .right-box-text1 ul, .bottom-left-box1 .text2, .bottom-right-box1 ul {
+    transform: translateY(200%);
+    opacity: 0;
+    animation: p 2s ease forwards;
+    animation-delay: 2.5s;
+}
+
+.text p, .right-box-text1 ul, .text2 p, .bottom-right-box1 ul {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 15.6px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    line-height: 37px;
+}
+
+@keyframes p {
+    0% {
+        transform: translateY(200%);
+        opacity: 0;
+    } 100% {
+        transform: translateY(0%);
+        opacity: 1;
+    }
+}
+
+.right-box-text1 ul, .bottom-right-box1 ul {
+    line-height: 27px;
+    margin-left: 20px;
+}
+
+ul li {
+    list-style: disc;
+}
+
+@media only screen and (max-width: 1024px) {
+    .container {
+        width: 95%;
+        height: 95%;
+    }
+
+    .text p, ul li, .text2 p {
+        font-size: 15.6px;
+        line-height: 30px;
+    }
+}
+
+@media only screen and (max-width: 975px) {
+    .text p, ul li, .text2 p {
+        line-height: 25px;
+        font-size: 15px;
+    }
+}
+
+@media only screen and (max-width: 855px) {
+    .text p, ul li, .text2 p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+}
+
+@media only screen and (max-width: 744px) {
+    .text p, .text2 p {
+        font-size: 13px;
+        line-height: 23px;
+    }
+
+    ul li {
+        font-size: 13px;
+    }
+}
+
+@media only screen and (max-width: 650px) {
+    .left-box-text1 h2, .right-box-text1 h2, .bottom-left-box1 h2, .bottom-right-box1 h2 {
+        font-size: 20px;
+    }
+
+    .text p, ul li, .text2 p {
+        line-height: 21px;
+    }
+}
+
+@media only screen and (max-width: 565px) {
+    .text p, .text2 p {
+        font-size: 11px;
+        line-height: 19px;
+    }
+
+    ul li {
+        line-height: 21px;
+    }
+}
+
+@media only screen and (max-width: 475px) {
+    .container {
+        width: 100%;
+        height: 100%;
+        box-shadow: none;
+        border-radius: 0%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .container nav {
+        height: 50px;
+    }
+
+    nav .nav-left {
+        width: 15%;
+
+    }
+
+    .nav-left img {
+        width: 30px;
+        height: 30px;
+        margin-left: 0;
+    }
+
+    nav .nav-right {
+        width: 85%;
+    }
+
+    .nav-right a {
+        font-size: 11px;
+        width: 50px;
+        height: 30px;
+        line-height: 30px;
+    }
+
+    .nav-right a::before {
+        height: 1px;
+        bottom: -2px;
+    }
+
+    .container .main {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+    }
+
+    .main .top, .bottom {
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+        border: none;
+    }
+
+    .top .top-left, .top-right, .bottom .bottom-left, .bottom-right {
+        width: 100%;
+        height: auto;
+        border: none;
+    }
+
+    .top-left .left-box-text1, .top-right .right-box-text1, .bottom-left .bottom-left-box1, .bottom-right .bottom-right-box1 {
+        height: auto;
+        margin-bottom: 20px;
+        border: none;
+    }
+
+    .left-box-text1 h2, .right-box-text1 h2, .bottom-left-box1 h2, .bottom-right-box1 h2 {
+        font-size: 20px;
+    }
+
+    .text p, .text2 p, #ul li {
+        font-size: 15px;
+        line-height: 25px;
+    }
+}

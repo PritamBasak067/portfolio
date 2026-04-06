@@ -1,0 +1,444 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: lightgrey;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 80%;
+    height: 80%;
+    background-color: white;
+    border-top: 7px solid orange;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 20px 20px 7px grey;
+    overflow: hidden;
+}
+
+.container nav {
+    width: 100%;
+    height: 15%;
+    border-bottom: 1px solid orange;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .nav-left {
+    width: 30%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    padding: 10px;
+}
+
+.nav-left img {
+    margin-left: 20px;
+    width: 60px;
+    height: 60px;
+    scale: 1;
+    transition: 0.2s;
+}
+
+.nav-left img:hover, img:focus {
+    scale: 1.1;
+}
+
+nav .nav-right {
+    width: 70%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    width: 80px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 5px;
+    position: relative;
+}
+
+.nav-right a::before {
+    content: "";
+    width: 0%;
+    height: 3px;
+    background-color: orange;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s ease;
+    border-radius: 50px;
+}
+
+.nav-right a:hover::before, a:focus::before {
+    width: 100%;
+}
+
+.nav-right a:hover, .nav-right a:focus {
+    background-color: lightgrey;
+    color: orange;
+}
+
+.container .main {
+    width: 100%;
+    height: 85%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+}
+
+.main .left, .right {
+    width: 50%;
+    height: 100%;
+    padding: 5px;
+}
+
+.main .left {
+    padding: 15px;
+    display: flex;
+    align-items: left;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid lightgrey;
+}
+
+.left .hello-div {
+    width: 150px;
+    height: 30px;
+    display: flex;
+    overflow: hidden;
+}
+
+.hello-div .hello {
+    font-size: 18.7px;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+    transform: translateX(-100%);
+    animation: hello 2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes hello {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    } 100% {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+.left .name {
+    width: 188px;
+    display: flex;
+    margin-top: 5px;
+}
+
+.name h2 {
+    font-size: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: orange;
+    border-right: 2.5px solid black;
+    width: 0%;
+    white-space: nowrap;
+    overflow: hidden;
+    font-weight: 800;
+    animation: typing 1.5s steps(12) forwards, cursor 0.4s step-end infinite alternate;
+    animation-delay: 2s;
+}
+
+@keyframes cursor {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes typing {
+    0% {
+        width: 0;
+    } 100% {
+        width: 100%;
+    }
+}
+
+.left .text1 {
+    width: 100%;
+    height: 80px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.text1 p {
+    font-size: 15.6px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 35px;
+    transform: translateY(100%);
+    opacity: 0;
+    animation: moving-text 2s ease forwards;
+    animation-delay: 4s;
+}
+
+@keyframes moving-text {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    } 100% {
+        transform: translateY(0%);
+        opacity: 1;
+    }
+}
+
+.left .text2 {
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.text2 h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    transform: translateX(-100%);
+    opacity: 0;
+    animation: about 2s ease forwards;
+    animation-delay: 4.5s;
+}
+
+@keyframes about {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    } 100% {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+.text2 p {
+    margin-top: 10px;
+    font-size: 15.6px;
+    font-weight: 500;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 2px;
+    line-height: 37px;
+    transform: translateY(100%);
+    opacity: 0;
+    animation: text2 2s ease forwards;
+    animation-delay: 6.5s;
+}
+
+@keyframes text2 {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    } 50% {
+        opacity: 0.5;
+    } 100% {
+        transform: translateY(0%);
+        opacity: 1;
+    }
+}
+
+.main .right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.right img {
+    height: 300px;
+    border-radius: 5px;
+    scale: 1;
+    transition: 0.2s;
+}
+
+.right img:hover, img:focus {
+    scale: 1.02;
+    box-shadow: 0px 0px 25px 1px lightgrey;
+}
+
+.right a {
+    text-decoration: none;
+    color: black;
+    -webkit-tap-highlight-color: transparent;
+    border: 1px solid black;
+    background-color: transparent;
+    width: 180px;
+    height: 60px;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 60px;
+    margin-top: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    scale: 1;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.right a:hover, a:focus {
+    background-color: orange;
+    color: white;
+    scale: 1.05;
+}
+
+@media only screen and (max-width: 1024px) {
+    .container {
+        width: 95%;
+        height: 95%;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .left .text1 p, .text2 p {
+        line-height: 28px;
+    }
+}
+
+@media only screen and (max-width: 720px) {
+    .left .text1 p, .text2 p {
+        font-size: 13px;
+        line-height: 25px;
+    }
+
+    .right img {
+        height: 200px;
+    }
+}
+
+@media only screen and (max-width: 632px) {
+    .left .text1 p, .text2 p {
+        line-height: 19px;
+        font-size: 12px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .left .text1 p, .text2 p {
+        font-size: 11px;
+        line-height: 20px;
+    }
+}
+
+@media only screen and (max-width: 475px) {
+    .container {
+        width: 100%;
+        height: 100%;
+        box-shadow: none;
+        border-radius: 0%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .container nav {
+        height: 50px;
+    }
+
+    nav .nav-left {
+        width: 15%;
+
+    }
+
+    .nav-left img {
+        width: 30px;
+        height: 30px;
+        margin-left: 0;
+    }
+
+    nav .nav-right {
+        width: 85%;
+    }
+
+    .nav-right a {
+        font-size: 11px;
+        width: 50px;
+        height: 30px;
+        line-height: 30px;
+    }
+
+    .nav-right a::before {
+        height: 1px;
+        bottom: -2px;
+    }
+
+    .container .main {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+    }
+
+    .main .left {
+        width: 100%;
+        height: auto;
+        border-right: none;
+    }
+
+    .hello-div .hello {
+        font-size: 20px;
+    }
+
+    .left .text1 {
+        margin-top: 10px;
+        height: auto;
+    }
+
+    .left .text2 {
+        height: auto;
+        margin-top: 20px;
+    }
+
+    .text2 h2 {
+        font-size: 20px;
+    }
+
+    .left .text1 p, .text2 p {
+        font-size: 15px;
+        line-height: 25px;
+    }
+
+    .main .right {
+        width: 100%;
+        height: auto;
+        margin-top: 10px;
+    }
+
+    .right a {
+        width: 150px;
+        height: 40px;
+        line-height: 40px;
+        margin-top: 30px;
+        margin-bottom: 50px;
+    }
+}
